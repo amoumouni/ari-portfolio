@@ -113,7 +113,7 @@
                   Lightweight rotation with ARIA live region and defensive
                   mounting; vanilla JS, no dependencies.
                 </p>
-                <a class="card-link" href="quote-rotator.html">
+                <a class="card-link" href="quote-rotator.html" data-coding-demo>
                   <span class="more">Live Demo →</span></a
                 >
               </div>
@@ -164,7 +164,7 @@
               <div class="card-body">
                 <h3>CSS Exercise 1</h3>
                 <p>Basic element selectors + inline styles.</p>
-                <a class="card-link" href="css-exercises/exercise1.html">
+                <a class="card-link" href="css-exercises/exercise1.html" data-coding-demo>
                   <span class="more">Live Demo →</span></a
                 >
               </div>
@@ -179,7 +179,7 @@
               <div class="card-body">
                 <h3>CSS Exercise 2</h3>
                 <p>Class &amp; ID selectors.</p>
-                <a class="card-link" href="css-exercises/exercise2.html"
+                <a class="card-link" href="css-exercises/exercise2.html" data-coding-demo
                   ><span class="more">Live Demo →</span></a
                 >
               </div>
@@ -194,7 +194,7 @@
               <div class="card-body">
                 <h3>CSS Exercise 3</h3>
                 <p>Grouping selectors.</p>
-                <a class="card-link" href="css-exercises/exercise3.html"
+                <a class="card-link" href="css-exercises/exercise3.html" data-coding-demo
                   ><span class="more">Live Demo →</span></a
                 >
               </div>
@@ -209,7 +209,7 @@
               <div class="card-body">
                 <h3>CSS Exercise 4</h3>
                 <p>Chaining selectors (multiple classes).</p>
-                <a class="card-link" href="css-exercises/exercise4.html"
+                <a class="card-link" href="css-exercises/exercise4.html" data-coding-demo
                   ><span class="more">Live Demo →</span></a
                 >
               </div>
@@ -224,7 +224,7 @@
               <div class="card-body">
                 <h3>CSS Exercise 5</h3>
                 <p>Descendant combinator.</p>
-                <a class="card-link" href="css-exercises/exercise5.html"
+                <a class="card-link" href="css-exercises/exercise5.html" data-coding-demo
                   ><span class="more">Live Demo →</span></a
                 >
               </div>
@@ -242,7 +242,7 @@
             <div class="card-body">
               <h3>Recipe (HTML/CSS)</h3>
               <p>Semantic HTML structure with simple responsive styling.</p>
-              <a class="more" href="recipe-project/recipes.html">Live Demo →</a>
+              <a class="more" href="recipe-project/recipes.html" data-coding-demo>Live Demo →</a>
             </div>
           </article>
 
@@ -284,7 +284,7 @@
               <div class="card-body">
                 <h3>Function 1: add7(n)</h3>
                 <p>Returns a number plus 7.</p>
-                <a class="more" href="js-exercises/function1.html"
+                <a class="more" href="js-exercises/function1.html" data-coding-demo
                   >Live Demo →</a
                 >
               </div>
@@ -299,7 +299,7 @@
               <div class="card-body">
                 <h3>Function 2: multiply(a, b)</h3>
                 <p>Multiplies two numbers.</p>
-                <a class="more" href="js-exercises/function2.html"
+                <a class="more" href="js-exercises/function2.html" data-coding-demo
                   >Live Demo →</a
                 >
               </div>
@@ -314,7 +314,7 @@
               <div class="card-body">
                 <h3>Function 3: capitalize(str)</h3>
                 <p>Uppercases the first character of a string.</p>
-                <a class="more" href="js-exercises/function3.html"
+                <a class="more" href="js-exercises/function3.html" data-coding-demo
                   >Live Demo →</a
                 >
               </div>
@@ -329,7 +329,7 @@
               <div class="card-body">
                 <h3>Function 4: lastLetter(str)</h3>
                 <p>Returns the last character of a string.</p>
-                <a class="more" href="js-exercises/function4.html"
+                <a class="more" href="js-exercises/function4.html" data-coding-demo
                   >Live Demo →</a
                 >
               </div>
@@ -699,6 +699,66 @@ function oncePerSession(key, fn){
 
         dialog?.addEventListener("close", () => {
           restoreGallery();
+        });
+
+        // Keep each Coding history entry's view, even when the browser reloads it.
+        document.addEventListener("click", (event) => {
+          const demo = event.target.closest("a[data-coding-demo]");
+          if (
+            !demo || event.defaultPrevented || event.button !== 0 ||
+            event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+            (demo.target && demo.target !== "_self")
+          ) return;
+
+          const expanded = [...originalPositions.keys()]
+            .filter((grid) => grid.style.display === "grid")
+            .map((grid) => grid.id);
+          history.replaceState({
+            ...history.state,
+            portfolioCodingView: {
+              x: window.scrollX,
+              y: window.scrollY,
+              expanded,
+              gallery: activeGallery?.grid.id,
+              galleryScroll: galleryContent?.scrollTop || 0,
+              source: demo.getAttribute("href"),
+              scrollRestoration: history.scrollRestoration,
+            },
+          }, "");
+          history.scrollRestoration = "manual";
+        });
+
+        window.addEventListener("pageshow", () => {
+          const state = history.state;
+          const view = state?.portfolioCodingView;
+          if (!view) return;
+
+          // Destroyed pages start with every grid closed; bfcache pages keep their UI.
+          if (!activeGallery) {
+            links.forEach((link) => {
+              const grid = document.getElementById(link.getAttribute("aria-controls"));
+              if (!grid || !view.expanded.includes(grid.id)) return;
+              if (tabletView.matches && grid.id === view.gallery) {
+                openGallery(grid, link);
+              } else {
+                grid.style.display = "grid";
+                updateButton(link, true);
+              }
+            });
+          }
+
+          requestAnimationFrame(() => {
+            const source = [...document.querySelectorAll("a[data-coding-demo]")]
+              .find((a) => a.getAttribute("href") === view.source);
+            source?.focus({ preventScroll: true });
+            window.scrollTo({ left: view.x, top: view.y, behavior: "instant" });
+            if (dialog?.open && galleryContent) {
+              galleryContent.scrollTo({ top: view.galleryScroll, behavior: "instant" });
+            }
+            const { portfolioCodingView, ...otherState } = state;
+            history.replaceState(otherState, "");
+            history.scrollRestoration = view.scrollRestoration || "auto";
+          });
         });
 
         /* ==========================================
