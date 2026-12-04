@@ -1989,6 +1989,18 @@ RESUME PAGE — DESKTOP CONTRAST
   margin-top: 0;
 }
 
+/* Fit the name to its text panel, not to the full viewport. */
+@supports (font-size: 1cqi) {
+  .home-page .hero-copy > .panel {
+    container-type: inline-size;
+  }
+
+  .home-page .hero-copy #hero-title {
+    font-size: min(clamp(1.8rem, 2.65vw, 2.5rem), 6.55cqi);
+    letter-spacing: -0.015em;
+  }
+}
+
 /* Desktop homepage only: balance the hero and tighten the featured grid. */
 .home-page .hero-media figcaption {
   text-align: center;
