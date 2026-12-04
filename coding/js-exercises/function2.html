@@ -1,39 +1,47 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Function 2 — Multiply | Coding Demos</title>
-
+    <title>Function 2 — Multiply | Arianna Lomax-Murphy</title>
+    <meta name="description" content="Takes two numbers and returns their product." />
     <link rel="icon" href="../../img/icons/alm-icon.png" />
     <link rel="preload" as="image" href="../../img/ari-background.png" />
     <link rel="stylesheet" href="../../css/styles.css" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Serif+Pro:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body>
+  <body class="exercise-page">
     <img
       src="../../img/ari-background.png"
       alt=""
       class="bg-fixed"
       aria-hidden="true"
     />
-
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <!-- Header -->
     <header class="site-header" role="banner">
       <div class="container header-row">
-        <a class="brand" href="../../index.html">
+        <a class="brand" href="../../index.html" aria-label="Go to homepage">
           <span class="brand-name">Arianna "Ari" Lomax-Murphy</span>
-          <span class="brand-tag">Communication • Media • Writing • Development</span>
         </a>
+        <span class="brand-tag"
+          >Communication • Media • Writing • Development</span
+        >
+
         <nav class="site-nav" aria-label="Primary">
-          <ul class="nav-list">
+          <button class="nav-toggle" type="button" aria-controls="menu" aria-expanded="false">
+            Menu
+          </button>
+          <ul id="menu" class="nav-list">
             <li><a href="../../index.html">Home</a></li>
             <li><a href="../../about/about.html">About</a></li>
             <li><a href="../../resume/resume.html">Resume</a></li>
             <li><a href="../../projects/projects.html">Projects</a></li>
             <li>
-              <a href="../coding.html" aria-current="page">Coding</a>
+              <a href="../coding.html">Coding</a>
             </li>
             <li><a href="../../contact/contact.html">Contact</a></li>
           </ul>
@@ -42,53 +50,40 @@
     </header>
 
     <main id="main" class="section">
-      <div class="container panel">
-        <h1>Function 2 — Multiply</h1>
-        <p>This function takes two numbers and returns their product.</p>
+      <div class="container">
+        <div class="panel panel--midnight exercise-panel">
+          <h1>Function 2 — Multiply</h1>
+          <p>Takes two numbers and returns their product.</p>
 
-        <!-- Input form -->
-        <form id="multiply-form">
-          <label>
-            <span>First Number:</span><br />
-            <input type="number" id="num1" required />
-          </label>
-          <br /><br />
-          <label>
-            <span>Second Number:</span><br />
-            <input type="number" id="num2" required />
-          </label>
-          <br /><br />
-          <button type="submit" class="btn">Multiply</button>
-        </form>
+          <div class="section-box exercise-controls">
+            <form class="exercise-form" data-exercise="2">
+              <label for="first">First number</label>
+              <input type="number" id="first" name="first" step="any" required />
+              <label for="second">Second number</label>
+              <input type="number" id="second" name="second" step="any" required />
+              <button class="btn" type="submit">Run</button>
+            </form>
+            <p class="exercise-result" role="status" aria-atomic="true"></p>
+          </div>
 
-        <!-- Output -->
-        <div id="output" style="margin-top: 1rem; font-weight: 600"></div>
-
-        <!-- Back link -->
-        <p style="margin-top: 2rem">
-          <a class="more" href="../coding.html">← Back to Coding Projects</a>
-        </p>
+          <p>
+            <a class="more" href="../coding.html">← Back to Coding Projects</a>
+          </p>
+        </div>
       </div>
     </main>
 
-    <script>
-      // Function 2: Multiply
-      function multiply(a, b) {
-        return a * b;
-      }
+    <footer class="site-footer" role="contentinfo">
+      <div class="container footer-row">
+        <small>© 2026 Arianna Lomax-Murphy. All rights reserved.</small>
 
-      // Hook up the form
-      document
-        .getElementById("multiply-form")
-        .addEventListener("submit", function (e) {
-          e.preventDefault();
-          const n1 = parseFloat(document.getElementById("num1").value);
-          const n2 = parseFloat(document.getElementById("num2").value);
-          const result = multiply(n1, n2);
-          document.getElementById(
-            "output"
-          ).textContent = `${n1} × ${n2} = ${result}`;
-        });
-    </script>
+        <span id="quote-rotator" class="footer-quote" aria-live="off"></span>
+
+        <a href="../../privacy/privacy.html">Privacy</a>
+      </div>
+    </footer>
+
+    <script src="function2.js" defer></script>
+    <script src="exercise-demo.js" defer></script>
   </body>
 </html>
