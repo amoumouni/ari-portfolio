@@ -1987,6 +1987,10 @@ RESUME PAGE — DESKTOP CONTRAST
 }
 
 /* Desktop homepage only: balance the hero and tighten the featured grid. */
+.home-page .hero-media figcaption {
+  text-align: center;
+}
+
 @media (min-width: 993px) {
   .home-page .hero {
     padding: clamp(2rem, 4vw, 4rem) 0;
