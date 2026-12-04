@@ -26,3 +26,22 @@ h1, h2, h3, h4, h5, h6 {
 :where(button, input, select, textarea) {
   font-family: inherit;
 }
+
+/* Match the branded copyright on demos that use independent stylesheets. */
+.portfolio-standalone-footer {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+  padding: 1rem;
+  background: #0f1116;
+  color: #fff;
+  text-align: center;
+}
+
+.portfolio-standalone-footer a {
+  color: #d4af37;
+  text-decoration: underline;
+}
