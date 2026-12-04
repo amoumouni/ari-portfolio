@@ -2093,3 +2093,109 @@ RESUME PAGE — DESKTOP CONTRAST
     background: none;
   }
 }
+
+/* Standalone Contact page. The homepage form keeps its own styling. */
+.contact-page :is(.contact-page-title, .contact-grid h2) {
+  font-family: "Montserrat", sans-serif;
+  line-height: 1.25;
+}
+
+.contact-page .contact-page-title {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  background: var(--color-midnight);
+  color: var(--color-text-light);
+}
+
+.contact-page .contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.contact-page .contact-grid > .panel {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: var(--color-text-light);
+}
+
+.contact-page .contact-grid h2 {
+  margin-bottom: 0.45rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.contact-page .contact-methods {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.contact-page .contact-methods dt {
+  font-weight: 600;
+}
+
+.contact-page .contact-methods dd {
+  overflow-wrap: anywhere;
+}
+
+.contact-page .contact-methods a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.contact-page #contact-form-note {
+  margin-bottom: 1rem;
+}
+
+.contact-page .contact-field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.contact-page .contact-field label {
+  font-weight: 600;
+}
+
+.contact-page .contact-field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #72809a;
+  border-radius: 6px;
+  background: var(--color-text-light);
+  color: var(--color-text-dark);
+  font: inherit;
+  line-height: 1.35;
+}
+
+.contact-page .contact-field textarea {
+  resize: vertical;
+}
+
+.contact-page .contact-form .btn {
+  min-height: 44px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact-page .contact-grid :is(a, input, textarea, button):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (min-width: 993px) {
+  .contact-page .contact-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}

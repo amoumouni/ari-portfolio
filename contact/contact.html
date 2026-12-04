@@ -18,7 +18,7 @@
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body class="contact-page">
     <img
       src="../img/ari-background.png"
       alt=""
@@ -57,57 +57,68 @@
 
     <main id="main">
       <section class="section" aria-labelledby="contact-title">
-        <div class="container contact-grid">
-          <div>
-            <h1 id="contact-title">Let’s Connect</h1>
-            <div class="panel panel--midnight">
+        <div class="container">
+          <h1 id="contact-title" class="contact-page-title">Let’s Connect</h1>
+
+          <div class="contact-grid">
+            <div class="panel panel--midnight contact-details">
+              <h2>Get in touch</h2>
               <p>
                 Available for writing, editing, and communication projects —
                 remote-friendly.
               </p>
-              <ul class="contact-list" role="list">
-                <li>
-                  <span class="label">Email:</span>
-                  <a href="mailto:ari@ariannalomaxmurphy.online">
-                    ari@ariannalomaxmurphy.online
-                  </a>
-                </li>
-
-                <li>
-                  <span class="label">LinkedIn:</span>
-                  <a
-                    href="https://www.linkedin.com/in/arianna-k-529245114/"
-                    target="_blank"
-                    rel="me noopener noreferrer"
-                    aria-label="Arianna Lomax-Murphy on LinkedIn"
-                  >
-                    https://www.linkedin.com/in/arianna-l-529245114/
-                  </a>
-                </li>
-              </ul>
+              <dl class="contact-methods">
+                <div>
+                  <dt>Email</dt>
+                  <dd>
+                    <a href="mailto:ari@ariannalomaxmurphy.online">
+                      ari@ariannalomaxmurphy.online
+                    </a>
+                  </dd>
+                </div>
+                <div>
+                  <dt>LinkedIn</dt>
+                  <dd>
+                    <a
+                      href="https://www.linkedin.com/in/arianna-k-529245114/"
+                      target="_blank"
+                      rel="me noopener noreferrer"
+                    >
+                      Arianna Lomax-Murphy on LinkedIn
+                    </a>
+                  </dd>
+                </div>
+              </dl>
             </div>
-          </div>
 
-          <form
-            class="contact-form"
-            action="mailto:ari@ariannalomaxmurphy.online"
-            method="POST"
-            enctype="text/plain"
-          >
-            <label>
-              <span>Name</span>
-              <input name="name" type="text" required /> </label
-            ><br />
-            <label>
-              <span>Email</span>
-              <input name="email" type="email" required /> </label
-            ><br />
-            <label>
-              <span>Message</span><br />
-              <textarea name="message" rows="5" required></textarea></label
-            ><br />
-            <button class="btn" type="submit">Send Email</button>
-          </form>
+            <form
+              class="contact-form panel panel--midnight"
+              aria-labelledby="contact-form-title"
+              aria-describedby="contact-form-note"
+              action="mailto:ari@ariannalomaxmurphy.online"
+              method="POST"
+              enctype="text/plain"
+            >
+              <h2 id="contact-form-title">Write a message</h2>
+              <p id="contact-form-note">
+                This form opens your email app so you can review and send the message.
+              </p>
+
+              <div class="contact-field">
+                <label for="contact-name">Name</label>
+                <input id="contact-name" name="name" type="text" autocomplete="name" required />
+              </div>
+              <div class="contact-field">
+                <label for="contact-email">Email</label>
+                <input id="contact-email" name="email" type="email" autocomplete="email" required />
+              </div>
+              <div class="contact-field">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="5" required></textarea>
+              </div>
+              <button class="btn" type="submit">Send Email</button>
+            </form>
+          </div>
         </div>
       </section>
     </main>
