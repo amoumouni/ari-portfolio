@@ -46,7 +46,6 @@ body {
 
 body {
   position: relative;
-  font-family: "Source Serif Pro", serif;
   line-height: 1.6;
   color: var(--color-text-light);
   background-color: #faf3e0; /* fallback behind everything */
@@ -1006,6 +1005,10 @@ body:has(.rps-modal[open]) {
 
 #exercises-title {
   color: white;
+}
+
+#contact .contact-list a {
+  overflow-wrap: anywhere;
 }
 
 .contact-list {
