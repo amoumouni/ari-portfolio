@@ -3,47 +3,45 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <title>
-      JavaScript Function 4 — lastLetter(str) | Arianna “Ari” Lomax-Murphy
-    </title>
-    <meta
-      name="description"
-      content="Demo for lastLetter(str): returns the last character of a string. Part of Arianna 'Ari' Lomax-Murphy's coding portfolio."
-    />
-
+    <title>Function 4 — lastLetter(str) | Arianna Lomax-Murphy</title>
+    <meta name="description" content="Returns the last character of a string." />
     <link rel="icon" href="../../img/icons/alm-icon.png" />
     <link rel="preload" as="image" href="../../img/ari-background.png" />
     <link rel="stylesheet" href="../../css/styles.css" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Source+Serif+Pro:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
   </head>
-
-  <body>
+  <body class="exercise-page">
     <img
       src="../../img/ari-background.png"
       alt=""
       class="bg-fixed"
       aria-hidden="true"
     />
-
     <a class="skip-link" href="#main">Skip to content</a>
-
-    <!-- Header -->
     <header class="site-header" role="banner">
       <div class="container header-row">
-        <a class="brand" href="../../index.html">
+        <a class="brand" href="../../index.html" aria-label="Go to homepage">
           <span class="brand-name">Arianna "Ari" Lomax-Murphy</span>
-          <span class="brand-tag"
-            >Communication • Media • Writing • Development</span
-          >
         </a>
+        <span class="brand-tag"
+          >Communication • Media • Writing • Development</span
+        >
+
         <nav class="site-nav" aria-label="Primary">
-          <ul class="nav-list">
+          <button class="nav-toggle" type="button" aria-controls="menu" aria-expanded="false">
+            Menu
+          </button>
+          <ul id="menu" class="nav-list">
             <li><a href="../../index.html">Home</a></li>
             <li><a href="../../about/about.html">About</a></li>
             <li><a href="../../resume/resume.html">Resume</a></li>
             <li><a href="../../projects/projects.html">Projects</a></li>
             <li>
-              <a href="../coding.html" aria-current="page">Coding</a>
+              <a href="../coding.html">Coding</a>
             </li>
             <li><a href="../../contact/contact.html">Contact</a></li>
           </ul>
@@ -51,64 +49,40 @@
       </div>
     </header>
 
-    <!-- Main -->
     <main id="main" class="section">
       <div class="container">
-        <div class="panel">
-          <h1>Function 4: <code>lastLetter(str)</code></h1>
+        <div class="panel panel--midnight exercise-panel">
+          <h1>Function 4 — <code>lastLetter(str)</code></h1>
           <p>Returns the last character of a string.</p>
 
-          <div class="section-box">
-            <label style="display: block; margin-bottom: 0.5rem">
-              <span>Enter text</span><br />
-              <input
-                id="text"
-                type="text"
-                value="Arianna"
-                style="width: 100%; max-width: 420px"
-              />
-            </label>
-            <button class="btn" id="run">Run</button>
-            <pre id="out" style="margin-top: 1rem"></pre>
+          <div class="section-box exercise-controls">
+            <form class="exercise-form" data-exercise="4">
+              <label for="text">Enter text</label>
+              <input id="text" name="text" type="text" value="Arianna" required />
+              <button class="btn" type="submit">Run</button>
+            </form>
+            <p class="exercise-result" role="status" aria-atomic="true"></p>
           </div>
 
-          <p style="margin-top: 1rem">
-            <a class="more" href="../coding.html">← Back to Coding Projects</a>
+          <p>
+            <a class="more" href="../coding.html" data-portfolio-back="coding">← Back to Coding Projects</a>
           </p>
         </div>
       </div>
     </main>
 
-    <!-- Footer -->
     <footer class="site-footer" role="contentinfo">
       <div class="container footer-row">
-        <small>© 2026 Arianna "Ari" Lomax-Murphy. All rights reserved.</small>
+        <small>© 2026 Arianna Lomax-Murphy. All rights reserved.</small>
+
+        <span id="quote-rotator" class="footer-quote" aria-live="off"></span>
+
+        <a href="../../privacy/privacy.html">Privacy</a>
       </div>
     </footer>
 
-    <!-- Load your function implementation and wire the demo -->
-    <script src="function4.js"></script>
-    <script>
-      // Ensure function is available
-      if (
-        typeof lastLetter !== "function" &&
-        typeof window.lastLetter === "undefined"
-      ) {
-        try {
-          window.lastLetter = lastLetter;
-        } catch (e) {}
-      }
-
-      const outEl = document.getElementById("out");
-      document.getElementById("run").addEventListener("click", () => {
-        const s = document.getElementById("text").value;
-        try {
-          const result = lastLetter(s);
-          outEl.textContent = `lastLetter("${s}") = "${result}"`;
-        } catch (err) {
-          outEl.textContent = "Error: " + err.message;
-        }
-      });
-    </script>
+    <script src="function4.js" defer></script>
+    <script src="exercise-demo.js" defer></script>
+    <script src="../../js/portfolio-back.js" defer></script>
   </body>
 </html>

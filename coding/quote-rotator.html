@@ -6,7 +6,7 @@
     <title>Quote Rotator | Arianna “Ari” Kelley-Lomax</title>
 
     <link rel="icon" href="../img/icons/akl-icon.svg" />
-    <link rel="preload" as="image" href="img/writer-background.svg" />
+    <link rel="preload" as="image" href="../img/writer-background.svg" />
     <link rel="stylesheet" href="../css/styles.css" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -94,7 +94,7 @@
 
       <p>
         <a href="../coding/coding.html" class="more"
-          >← Back to Coding Projects</a
+           data-portfolio-back="coding">← Back to Coding Projects</a
         >
       </p>
     </main>
@@ -145,5 +145,6 @@
         window.addEventListener("beforeunload", () => clearInterval(timer));
       })();
     </script>
+    <script src="../js/portfolio-back.js" defer></script>
   </body>
 </html>

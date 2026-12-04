@@ -12,7 +12,7 @@
     <meta name="author" content="Arianna 'Ari' Lomax-Murphy" />
 
     <link rel="icon" href="/img/icons/alm-icon.png" />
-    <link rel="preload" as="image" href="img/ari-background.png" />
+    <link rel="preload" as="image" href="../img/ari-background.png" />
     <link rel="stylesheet" href="../css/styles.css" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -20,7 +20,7 @@
       rel="stylesheet"
     />
   </head>
-  <body>
+  <body class="coding-page">
     <img
       src="../img/ari-background.png"
       alt=""
@@ -83,8 +83,8 @@
         <div class="container">
           <h2 id="featured-demos-title">Featured Demos</h2>
           <div class="card-grid">
-            <!-- RPS modal on homepage -->
-            <article class="card">
+            <!-- Opt-in game demo -->
+            <article class="card" id="rps-demo">
               <img
                 src="../img/thumb/thumb-rps.png"
                 alt="Rock • Paper • Scissors modal demo thumbnail"
@@ -92,12 +92,12 @@
               <div class="card-body">
                 <h3>Rock • Paper • Scissors (Modal)</h3>
                 <p>
-                  One-time welcome modal with accessible dialog, best-of-3 game
-                  loop, and sessionStorage gate.
+                  A best-of-three JavaScript game with live score updates and a
+                  keyboard-friendly dialog.
                 </p>
-                <a class="more" href="../index.html?playRPS=1"
-                  >Open on Home →</a
-                >
+                <button class="btn" id="rps-launch" type="button" aria-haspopup="dialog">
+                  Play the demo
+                </button>
               </div>
             </article>
 
@@ -113,7 +113,7 @@
                   Lightweight rotation with ARIA live region and defensive
                   mounting; vanilla JS, no dependencies.
                 </p>
-                <a class="card-link" href="quote-rotator.html">
+                <a class="card-link" href="quote-rotator.html" data-coding-demo>
                   <span class="more">Live Demo →</span></a
                 >
               </div>
@@ -130,7 +130,7 @@
           <h2 id="exercises-title">Exercises & Mini-Projects</h2>
 
           <!-- CSS exercises (overview card) -->
-          <article class="card">
+          <article class="card coding-overview">
             <div class="exercise-thumbnail exercise-thumbnail--css">
               <img
                 src="../img/thumb/thumb-css-exercises.png"
@@ -164,7 +164,7 @@
               <div class="card-body">
                 <h3>CSS Exercise 1</h3>
                 <p>Basic element selectors + inline styles.</p>
-                <a class="card-link" href="css-exercises/exercise1.html">
+                <a class="card-link" href="css-exercises/exercise1.html" data-coding-demo>
                   <span class="more">Live Demo →</span></a
                 >
               </div>
@@ -179,7 +179,7 @@
               <div class="card-body">
                 <h3>CSS Exercise 2</h3>
                 <p>Class &amp; ID selectors.</p>
-                <a class="card-link" href="css-exercises/exercise2.html"
+                <a class="card-link" href="css-exercises/exercise2.html" data-coding-demo
                   ><span class="more">Live Demo →</span></a
                 >
               </div>
@@ -194,7 +194,7 @@
               <div class="card-body">
                 <h3>CSS Exercise 3</h3>
                 <p>Grouping selectors.</p>
-                <a class="card-link" href="css-exercises/exercise3.html"
+                <a class="card-link" href="css-exercises/exercise3.html" data-coding-demo
                   ><span class="more">Live Demo →</span></a
                 >
               </div>
@@ -209,7 +209,7 @@
               <div class="card-body">
                 <h3>CSS Exercise 4</h3>
                 <p>Chaining selectors (multiple classes).</p>
-                <a class="card-link" href="css-exercises/exercise4.html"
+                <a class="card-link" href="css-exercises/exercise4.html" data-coding-demo
                   ><span class="more">Live Demo →</span></a
                 >
               </div>
@@ -224,7 +224,7 @@
               <div class="card-body">
                 <h3>CSS Exercise 5</h3>
                 <p>Descendant combinator.</p>
-                <a class="card-link" href="css-exercises/exercise5.html"
+                <a class="card-link" href="css-exercises/exercise5.html" data-coding-demo
                   ><span class="more">Live Demo →</span></a
                 >
               </div>
@@ -232,7 +232,7 @@
           </div>
 
           <!-- Recipe project -->
-          <article class="card">
+          <article class="card coding-overview">
             <div class="exercise-thumbnail exercise-thumbnail--recipe">
               <img
                 src="../img/thumb/thumb-recipe.png"
@@ -242,12 +242,12 @@
             <div class="card-body">
               <h3>Recipe (HTML/CSS)</h3>
               <p>Semantic HTML structure with simple responsive styling.</p>
-              <a class="more" href="recipe-project/recipes.html">Live Demo →</a>
+              <a class="more" href="recipe-project/recipes.html" data-coding-demo>Live Demo →</a>
             </div>
           </article>
 
           <!-- JavaScript Exercises overview -->
-          <article class="card">
+          <article class="card coding-overview">
             <div class="exercise-thumbnail exercise-thumbnail--js">
               <img
                 src="../img/thumb/thumb-js-exercises.png"
@@ -284,7 +284,7 @@
               <div class="card-body">
                 <h3>Function 1: add7(n)</h3>
                 <p>Returns a number plus 7.</p>
-                <a class="more" href="js-exercises/function1.html"
+                <a class="more" href="js-exercises/function1.html" data-coding-demo
                   >Live Demo →</a
                 >
               </div>
@@ -299,7 +299,7 @@
               <div class="card-body">
                 <h3>Function 2: multiply(a, b)</h3>
                 <p>Multiplies two numbers.</p>
-                <a class="more" href="js-exercises/function2.html"
+                <a class="more" href="js-exercises/function2.html" data-coding-demo
                   >Live Demo →</a
                 >
               </div>
@@ -314,7 +314,7 @@
               <div class="card-body">
                 <h3>Function 3: capitalize(str)</h3>
                 <p>Uppercases the first character of a string.</p>
-                <a class="more" href="js-exercises/function3.html"
+                <a class="more" href="js-exercises/function3.html" data-coding-demo
                   >Live Demo →</a
                 >
               </div>
@@ -329,7 +329,7 @@
               <div class="card-body">
                 <h3>Function 4: lastLetter(str)</h3>
                 <p>Returns the last character of a string.</p>
-                <a class="more" href="js-exercises/function4.html"
+                <a class="more" href="js-exercises/function4.html" data-coding-demo
                   >Live Demo →</a
                 >
               </div>
@@ -485,44 +485,312 @@ function oncePerSession(key, fn){
     </script>
 
     <!-- Toggle JS & CSS exercise grids -->
+    <!-- ==========================================
+    TABLET EXERCISE GALLERY
+    ========================================== -->
+
+    <dialog
+      id="exercise-gallery-dialog"
+      class="exercise-gallery-dialog"
+      aria-labelledby="exercise-gallery-title"
+    >
+      <div class="exercise-gallery-header">
+        <h2 id="exercise-gallery-title">Exercises</h2>
+
+        <button
+          type="button"
+          id="exercise-gallery-close"
+          class="exercise-gallery-close"
+          aria-label="Close exercise gallery"
+          autofocus
+        >
+          ✕ Close
+        </button>
+      </div>
+
+      <div id="exercise-gallery-content" class="exercise-gallery-grid"></div>
+    </dialog>
     <script>
-      // one handler for any "toggle-grid" link
       document.addEventListener("DOMContentLoaded", () => {
+        /* ==========================================
+           CODING — RESPONSIVE EXERCISE GALLERIES
+           ========================================== */
+
         const links = document.querySelectorAll(".toggle-grid[data-target]");
-        if (!links.length) return;
+
+        const dialog = document.getElementById("exercise-gallery-dialog");
+
+        const galleryTitle = document.getElementById("exercise-gallery-title");
+
+        const galleryContent = document.getElementById(
+          "exercise-gallery-content",
+        );
+
+        const closeButton = document.getElementById("exercise-gallery-close");
+
+        const tabletView = window.matchMedia(
+          "(min-width: 640px) and (max-width: 992px)",
+        );
+
+        const originalPositions = new Map();
+
+        let activeGallery = null;
+
+        /* ==========================================
+           UPDATE BUTTON TEXT AND ACCESSIBILITY
+           ========================================== */
+
+        function updateButton(link, expanded) {
+          link.setAttribute("aria-expanded", String(expanded));
+
+          link.textContent = expanded
+            ? "Hide Exercises ↑"
+            : "Browse Exercises ↓";
+        }
+
+        /* ==========================================
+           NORMAL MOBILE AND DESKTOP EXPANSION
+           ========================================== */
+
+        function toggleInline(grid, link) {
+          const isHidden =
+            grid.style.display === "none" || grid.style.display === "";
+
+          grid.style.display = isHidden ? "grid" : "none";
+
+          updateButton(link, isHidden);
+        }
+
+        /* ==========================================
+           OPEN TABLET GALLERY
+           ========================================== */
+
+        function openGallery(grid, link) {
+          if (
+            !dialog ||
+            !galleryContent ||
+            !galleryTitle ||
+            typeof dialog.showModal !== "function"
+          ) {
+            toggleInline(grid, link);
+            return;
+          }
+
+          if (dialog.open) return;
+
+          const overviewCard = link.closest("article");
+
+          const title =
+            overviewCard?.querySelector("h3")?.textContent?.trim() ||
+            "Exercises";
+
+          galleryTitle.textContent = title;
+
+          activeGallery = {
+            grid,
+            link,
+          };
+
+          /* Move existing exercises into the gallery */
+
+          galleryContent.replaceChildren(grid);
+
+          grid.style.display = "grid";
+
+          updateButton(link, true);
+
+          /* Open modal */
+
+          dialog.showModal();
+
+          closeButton?.focus();
+        }
+
+        /* ==========================================
+           RESTORE EXERCISES AFTER CLOSING
+           ========================================== */
+
+        function restoreGallery() {
+          if (!activeGallery) return;
+
+          const { grid, link } = activeGallery;
+
+          const placeholder = originalPositions.get(grid);
+
+          /* Return exercises to their original HTML position */
+
+          if (placeholder?.parentNode) {
+            placeholder.after(grid);
+          }
+
+          grid.style.display = "none";
+
+          updateButton(link, false);
+
+          galleryContent.replaceChildren();
+
+          activeGallery = null;
+
+          /* Restore keyboard focus */
+
+          if (link.isConnected) {
+            link.focus({
+              preventScroll: true,
+            });
+          }
+        }
+
+        /* ==========================================
+           INITIALIZE EXERCISE BUTTONS
+           ========================================== */
 
         links.forEach((link) => {
-          const targetSel = link.getAttribute("data-target");
-          const grid = document.querySelector(targetSel);
+          const targetSelector = link.getAttribute("data-target");
+
+          const grid = document.querySelector(targetSelector);
+
           if (!grid) return;
 
-          // start hidden
+          /* Remember original exercise position */
+
+          const placeholder = document.createComment(
+            "Original exercise grid position",
+          );
+
+          grid.parentNode.insertBefore(placeholder, grid);
+
+          originalPositions.set(grid, placeholder);
+
+          /* Start hidden */
+
           grid.style.display = "none";
-          link.setAttribute("aria-expanded", "false");
-          link.textContent = "Browse Exercises ↓";
 
-          function show() {
-            grid.style.display = "grid";
-            link.textContent = "Hide Exercises ↑";
-            link.setAttribute("aria-expanded", "true");
-            // optional: scroll into view
-            // grid.scrollIntoView({ behavior: "smooth", block: "start" });
-          }
+          link.setAttribute("aria-controls", grid.id);
 
-          function hide() {
-            grid.style.display = "none";
-            link.textContent = "Browse Exercises ↓";
-            link.setAttribute("aria-expanded", "false");
-          }
+          updateButton(link, false);
 
-          link.addEventListener("click", (e) => {
-            e.preventDefault();
-            grid.style.display === "none" || grid.style.display === ""
-              ? show()
-              : hide();
+          /* Handle Browse Exercises */
+
+          link.addEventListener("click", (event) => {
+            event.preventDefault();
+
+            if (tabletView.matches) {
+              openGallery(grid, link);
+            } else {
+              toggleInline(grid, link);
+            }
           });
         });
+
+        /* ==========================================
+           CLOSE BUTTON
+           ========================================== */
+
+        closeButton?.addEventListener("click", () => {
+          if (dialog?.open) {
+            dialog.close();
+          }
+        });
+
+        /* ==========================================
+           RESTORE CONTENT WHEN DIALOG CLOSES
+           Includes Escape key closing
+           ========================================== */
+
+        dialog?.addEventListener("close", () => {
+          restoreGallery();
+        });
+
+        // Keep each Coding history entry's view, even when the browser reloads it.
+        document.addEventListener("click", (event) => {
+          const demo = event.target.closest("a[data-coding-demo]");
+          if (
+            !demo || event.defaultPrevented || event.button !== 0 ||
+            event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+            (demo.target && demo.target !== "_self")
+          ) return;
+
+          const expanded = [...originalPositions.keys()]
+            .filter((grid) => grid.style.display === "grid")
+            .map((grid) => grid.id);
+          history.replaceState({
+            ...history.state,
+            portfolioCodingView: {
+              x: window.scrollX,
+              y: window.scrollY,
+              expanded,
+              gallery: activeGallery?.grid.id,
+              galleryScroll: galleryContent?.scrollTop || 0,
+              source: demo.getAttribute("href"),
+              scrollRestoration: history.scrollRestoration,
+            },
+          }, "");
+          history.scrollRestoration = "manual";
+        });
+
+        window.addEventListener("pageshow", () => {
+          const state = history.state;
+          const view = state?.portfolioCodingView;
+          if (!view) return;
+
+          // Destroyed pages start with every grid closed; bfcache pages keep their UI.
+          if (!activeGallery) {
+            links.forEach((link) => {
+              const grid = document.getElementById(link.getAttribute("aria-controls"));
+              if (!grid || !view.expanded.includes(grid.id)) return;
+              if (tabletView.matches && grid.id === view.gallery) {
+                openGallery(grid, link);
+              } else {
+                grid.style.display = "grid";
+                updateButton(link, true);
+              }
+            });
+          }
+
+          requestAnimationFrame(() => {
+            const source = [...document.querySelectorAll("a[data-coding-demo]")]
+              .find((a) => a.getAttribute("href") === view.source);
+            source?.focus({ preventScroll: true });
+            window.scrollTo({ left: view.x, top: view.y, behavior: "instant" });
+            if (dialog?.open && galleryContent) {
+              galleryContent.scrollTo({ top: view.galleryScroll, behavior: "instant" });
+            }
+            const { portfolioCodingView, ...otherState } = state;
+            history.replaceState(otherState, "");
+            history.scrollRestoration = view.scrollRestoration || "auto";
+          });
+        });
+
+        /* ==========================================
+           HANDLE SCREEN SIZE CHANGES
+           ========================================== */
+
+        function handleViewportChange() {
+          if (dialog?.open && !tabletView.matches) {
+            dialog.close();
+          }
+        }
+
+        if (tabletView.addEventListener) {
+          tabletView.addEventListener("change", handleViewportChange);
+        } else {
+          tabletView.addListener(handleViewportChange);
+        }
       });
     </script>
+    <dialog class="rps-modal" id="rps-modal" aria-labelledby="rps-title">
+      <div class="rps-content">
+        <button class="rps-close" id="rps-close" type="button" aria-label="Close game">×</button>
+        <h2 id="rps-title">Rock • Paper • Scissors</h2>
+        <div id="rps-output" role="log" aria-live="polite"></div>
+        <div class="rps-controls" role="group" aria-label="Choose your move">
+          <button class="btn" type="button" data-move="rock">Rock 🪨</button>
+          <button class="btn" type="button" data-move="paper">Paper 📄</button>
+          <button class="btn" type="button" data-move="scissors">Scissors ✂️</button>
+        </div>
+        <button class="btn" id="rps-restart" type="button" hidden>Play Again</button>
+      </div>
+    </dialog>
+    <script src="../js/rps.js" defer></script>
   </body>
 </html>

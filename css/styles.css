@@ -106,7 +106,9 @@ a:hover {
 
 /* =========================================
    1) Header & Navigation
-   - BG black; brand text deep blue
+   - Opaque black header
+   - Gold branding and tagline
+   - Responsive navigation
    ========================================= */
 .site-header {
   background: var(--color-accent);
@@ -270,13 +272,15 @@ a:hover {
   color: #fff;
 }
 .card img {
-  max-width: 100%;
+  width: 100%;
   height: auto;
 }
 .card-body {
   padding: 1rem;
-}
-/* Trim the transparent margins built into the three overview thumbnails. */
+  margin-bottom: 0.35rem;
+  font-family: "Montserrat", sans-serif;
+} /* Trim the transparent margins built into the three overview thumbnails. */
+
 .exercise-thumbnail {
   position: relative;
   overflow: visible;
@@ -298,13 +302,6 @@ a:hover {
   margin: 1.25rem auto 0;
 }
 
-.exercise-thumbnail--css .exercise-thumbnail--js .exercise-thumbnail--recipe {
-  --crop-left: 198;
-  --crop-top: 217;
-  --crop-width: 760;
-  --crop-height: 936;
-}
-
 .exercise-card {
   background: #0f1729;
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -316,25 +313,10 @@ a:hover {
 }
 
 .exercise-card .exercise-thumbnail-image {
-  display: block;
-
-  width: 320px !important;
-  height: auto !important;
   max-width: none;
-
-  object-fit: contain;
   margin: 0 auto;
 }
 
-.exercise-card .card-body {
-  padding: 1rem;
-}
-
-.card-body {
-  margin-bottom: 0.35rem;
-  font-family: "Montserrat", sans-serif;
-  padding: 1rem;
-}
 .card .more {
   display: inline-block;
   margin-top: 0.35rem;
@@ -345,6 +327,10 @@ a:hover {
 /* =========================================
    6) Resume / About specifics
    ========================================= */
+/* Separate paragraphs in the About Ari section */
+.about p + p {
+  margin-top: 1rem;
+}
 .resume-item {
   margin: 1rem 0;
 }
@@ -415,7 +401,7 @@ a:hover {
    8) Responsive
    ========================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   .card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -424,7 +410,70 @@ a:hover {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* ==========================
+   TABLET HEADER & NAVIGATION
+   ========================== */
+@media (min-width: 769px) and (max-width: 1200px) {
+  .header-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: 0.75rem;
+  }
 
+  .brand {
+    display: block;
+    white-space: nowrap;
+    line-height: 1.2;
+  }
+
+  .brand-tag {
+    display: block;
+    min-width: 0;
+    text-align: center;
+    white-space: normal;
+    font-size: 0.75rem;
+    line-height: 1.2;
+    color: var(--color-primary);
+  }
+
+  .nav-toggle {
+    display: inline-block;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .site-nav .nav-list {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 0;
+    background: var(--color-accent);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  .site-nav .nav-list.open {
+    display: flex;
+  }
+
+  .site-nav .nav-list li {
+    width: 100%;
+    padding: 0;
+  }
+
+  .site-nav .nav-list a {
+    display: block;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    text-align: center;
+  }
+}
 /* ==========================
    MOBILE
    ========================== */
@@ -447,19 +496,17 @@ a:hover {
 
   .header-row {
     position: relative;
-
-    flex-direction: row;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) max-content;
     align-items: center;
-
+    gap: 0.4rem;
     padding: 0.75rem 0;
-    gap: 0.75rem;
-
     text-align: left;
   }
 
   .brand {
     display: block;
+    min-width: 0;
     white-space: normal;
     line-height: 1.2;
   }
@@ -468,9 +515,15 @@ a:hover {
     font-size: 0.95rem;
   }
 
-  /* Hide long tagline from header on phones */
+  /* Display a compact, centered tagline on mobile */
   .brand-tag {
-    display: none;
+    display: block;
+    min-width: 0;
+    font-size: 0.7rem;
+    line-height: 1.3;
+    text-align: center;
+    white-space: normal;
+    color: var(--color-primary);
   }
 
   .nav-toggle {
@@ -605,9 +658,11 @@ a:hover {
 
   .hero-media figcaption {
     margin-top: 0.5rem;
-
+    padding: 0.65rem 0.85rem;
     font-size: 0.9rem;
     line-height: 1.4;
+    background: var(--color-midnight);
+    border-radius: 8px;
   }
 
   /* ---------- Buttons ---------- */
@@ -627,10 +682,25 @@ a:hover {
     text-align: center;
   }
 
+  /* Keep the outlined CTA readable over the background image */
+  .cta-row .btn-outline {
+    background: var(--color-accent);
+    color: var(--color-primary);
+  }
+
   /* ---------- Sections ---------- */
 
   .section {
     padding: 2rem 0;
+  }
+  /* Featured Work — Improve heading contrast */
+  #featured-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
   }
 
   .panel,
@@ -652,6 +722,7 @@ a:hover {
 
   .card-grid {
     grid-template-columns: 1fr;
+
     gap: 1.25rem;
   }
 
@@ -659,45 +730,22 @@ a:hover {
     width: 100%;
   }
 
-  /* Normal project thumbnails can use the card width */
   .card img {
-    max-width: 100%;
+    width: 100%;
     height: auto;
+
+    max-height: none;
+
     object-fit: contain;
   }
+  /* Projects — Responsive Thumbnail Sizing */
 
-  .card-body {
-    padding: 1rem;
-  }
-
-  /* ---------- Coding thumbnails ---------- */
-
-  /* Coding overview images stay SMALL */
-  #css-exercises .card img,
-  #js-exercises .card img,
-  .exercise-card img,
-  .exercise-thumbnail-image {
+  section[aria-labelledby="proj-title"] .card > img {
     display: block;
-
-    width: 240px !important;
-    max-width: 78% !important;
-    height: auto !important;
-    max-height: 300px !important;
-
-    object-fit: contain !important;
-
-    margin: 1rem auto !important;
-  }
-
-  .exercise-thumbnail {
     width: 100%;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    padding: 1rem;
-    overflow: hidden;
+    height: clamp(280px, 88vw, 420px);
+    object-fit: contain;
+    object-position: center;
   }
 
   /* ---------- Resume ---------- */
@@ -708,6 +756,13 @@ a:hover {
   }
 
   /* ---------- Contact ---------- */
+
+  /* Contact form — improve contrast and visual consistency */
+  form.contact-form {
+    background: var(--color-midnight);
+    padding: 1rem;
+    border-radius: 10px;
+  }
 
   .contact-grid {
     display: grid;
@@ -721,6 +776,89 @@ a:hover {
   .contact-form textarea {
     width: 100%;
     max-width: 100%;
+  }
+
+  /* About Page — Creative Ethos Heading */
+  #ethos-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
+  }
+}
+
+/* ==========================
+   HOME — DESKTOP CONTACT GRID
+   ========================== */
+
+@media (min-width: 993px) {
+  #contact .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+  }
+
+  /* Contact form card */
+  #contact form.contact-form {
+    background: var(--color-midnight);
+    padding: 1.5rem;
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  /* Form label spacing */
+  #contact form.contact-form label {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  /* Full-width input fields */
+  #contact form.contact-form input,
+  #contact form.contact-form textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* ==========================
+   HOME — SMALL TABLET CONTACT
+   769px–992px
+   ========================== */
+
+@media (min-width: 769px) and (max-width: 992px) {
+  /* Stack contact cards */
+  #contact .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* Contact form card */
+  #contact form.contact-form {
+    background: var(--color-midnight);
+    padding: 1.5rem;
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  /* Form label spacing */
+  #contact form.contact-form label {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  /* Full-width input fields */
+  #contact form.contact-form input,
+  #contact form.contact-form textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 }
 
@@ -757,8 +895,8 @@ a:hover {
 }
 
 /* =========================================
-   9) Safety override (if something earlier wins)
-   Force brand text to deep blue on header
+   9) Header Brand Color Override
+   Keep the name and tagline gold
    ========================================= */
 .site-header .brand-name,
 .site-header .brand-tag {
@@ -786,78 +924,61 @@ ul {
   list-style: none;
 }
 
-#js-exercises .card img {
-  max-height: 160px;
-  object-fit: contain;
-}
-
-#css-exercises .card img {
-  max-height: 160px;
-  object-fit: contain;
-}
-
-.rps-modal[aria-hidden="true"] {
-  display: none;
-}
+/* Opt-in Coding demo: native dialog handles modal focus and Escape. */
 .rps-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-}
-.rps-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(2px);
-}
-.rps-dialog {
-  position: relative;
-  max-width: 520px;
-  margin: 10vh auto 0;
+  width: min(520px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
   background: #10192c;
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 14px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  overflow: hidden;
-  transform: translateY(20px);
-  opacity: 0;
-  transition:
-    transform 0.35s ease,
-    opacity 0.35s ease;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  overflow: auto;
 }
-.rps-modal.show .rps-dialog {
-  transform: translateY(0);
-  opacity: 1;
+
+.rps-modal::backdrop {
+  background: rgba(0, 0, 0, 0.65);
 }
+
 .rps-content {
-  padding: 1.25rem 1.25rem 1.5rem;
+  position: relative;
+  padding: 3rem 1.25rem 1.25rem;
   text-align: center;
 }
-.rps-content .rps-controls {
+
+.rps-controls {
   display: flex;
   justify-content: center;
   gap: 0.5rem;
   flex-wrap: wrap;
 }
+
 .rps-close {
   position: absolute;
-  top: 8px;
-  right: 10px;
-  appearance: none;
+  top: 0.25rem;
+  right: 0.375rem;
+  min-width: 44px;
+  min-height: 44px;
   border: 0;
   background: transparent;
   color: #fff;
   font-size: 1.75rem;
   cursor: pointer;
-  opacity: 0.9;
 }
+
 .rps-close:hover {
-  opacity: 1;
+  color: var(--color-primary);
 }
-.body-lock {
+
+#rps-restart {
+  margin-top: 0.75rem;
+}
+
+body:has(.rps-modal[open]) {
   overflow: hidden;
 }
+
 #rps-output {
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.15);
@@ -872,11 +993,6 @@ ul {
   max-height: 180px;
   overflow-y: auto;
   color: #f4f4f4;
-}
-
-/* === Hide the close X button for RPS game === */
-.rps-close {
-  display: none !important;
 }
 
 /* Ensure anything with the HTML 'hidden' attribute stays hidden */
@@ -904,43 +1020,1277 @@ ul {
   color: #ffd700;
 }
 
+/* Contact Form — Submission Confirmation */
+.contact-form-status {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--color-midnight);
+  color: var(--color-text-light);
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+/* Keep confirmation hidden until submission */
+.contact-form-status[hidden] {
+  display: none;
+}
+
+/* ==========================================
+   CONTACT — SUCCESS POPUP
+   ========================================== */
+
+.contact-success-dialog {
+  width: min(90vw, 440px);
+  max-height: 85vh;
+  margin: auto;
+  padding: 1.75rem;
+
+  background: var(--color-midnight);
+  color: var(--color-text-light);
+
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+
+  text-align: center;
+  overflow-y: auto;
+}
+
+/* Dim the website behind the popup */
+.contact-success-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* Success heading */
+.contact-success-dialog h2 {
+  margin: 0 0 1rem;
+
+  color: var(--color-primary);
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.6rem;
+}
+
+/* Confirmation message */
+.contact-success-dialog p {
+  margin: 0 0 1.5rem;
+
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+/* Center the Close button */
+.contact-success-dialog form {
+  display: flex;
+  justify-content: center;
+}
+
+/* Close button */
+.contact-success-dialog .btn {
+  min-width: 120px;
+  cursor: pointer;
+}
+
 /* Force hero sections transparent so global background shows */
 .page-hero,
 .page-hero::before {
   background: transparent !important;
 }
 
-/* =========================================
-   CODING PAGE — THUMBNAIL SIZE FIX
-   ========================================= */
+/* ==========================================
+   PROJECTS — LARGER MOBILE / SMALL TABLET
+   480px–768px
+   ========================================== */
 
-/* Keep coding cards full-size, but NOT their images */
-#css-exercises .card img,
-#js-exercises .card img,
-#recipe-exercises .card img,
-.exercise-card img,
-.exercise-thumbnail-image {
-  display: block;
+@media (min-width: 480px) and (max-width: 768px) {
+  /* Display two project cards per row */
+  section[aria-labelledby="proj-title"] .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 
-  width: 280px !important;
-  max-width: 85% !important;
-  height: auto !important;
-  max-height: 340px !important;
-
-  object-fit: contain !important;
-
-  margin: 1rem auto !important;
+  /* Maintain consistent thumbnail heights */
+  section[aria-labelledby="proj-title"] .card > img {
+    height: auto;
+    object-fit: contain;
+    object-position: center;
+  }
 }
 
-/* Give the thumbnail breathing room instead of stretching */
-.exercise-thumbnail {
-  width: 100%;
-  height: auto;
+/* ==========================================
+   CODING — COMPACT MOBILE OVERVIEW THUMBNAILS
+   CSS Exercises, Recipe, JavaScript Exercises
+   ========================================== */
 
+@media (max-width: 479px) {
+  section[aria-labelledby="exercises-title"] > .container > article.card {
+    width: 100%;
+    max-width: none;
+    margin: 0 auto 1.25rem;
+  }
+
+  section[aria-labelledby="exercises-title"]
+    > .container
+    > article.card
+    > .exercise-thumbnail {
+    padding: 0;
+  }
+
+  section[aria-labelledby="exercises-title"]
+    > .container
+    > article.card
+    > .exercise-thumbnail
+    > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+/* ==========================================
+   CODING — DESKTOP OVERVIEW CARDS
+   ========================================== */
+
+@media (min-width: 769px) {
+  /* Arrange the three overview cards in one row */
+  section[aria-labelledby="exercises-title"] > .container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  /* Keep the section heading full width */
+  section[aria-labelledby="exercises-title"] > .container > h2 {
+    grid-column: 1 / -1;
+  }
+
+  /* Keep all three overview cards together when exercises expand */
+  #css-exercises {
+    order: 1;
+  }
+
+  #js-exercises {
+    order: 2;
+  }
+
+  /* Keep expandable exercise grids full width */
+  #css-exercises,
+  #js-exercises {
+    grid-column: 1 / -1;
+  }
+
+  /* Compact overview cards */
+  section[aria-labelledby="exercises-title"] > .container > article.card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+  }
+
+  /* Remove excessive thumbnail padding */
+  section[aria-labelledby="exercises-title"]
+    > .container
+    > article.card
+    > .exercise-thumbnail {
+    padding: 0;
+  }
+
+  /* Preserve full artwork */
+  section[aria-labelledby="exercises-title"]
+    > .container
+    > article.card
+    > .exercise-thumbnail
+    > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+/* Inline exercise cards share one width below the tablet gallery breakpoint. */
+@media (max-width: 639px) {
+  .coding-page :is(#css-exercises, #js-exercises) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .coding-page :is(#css-exercises, #js-exercises) > .exercise-card {
+    width: 100%;
+    max-width: 300px;
+    min-width: 0;
+    justify-self: center;
+  }
+
+  .coding-page :is(#css-exercises, #js-exercises) .exercise-thumbnail-image {
+    width: 100% !important;
+    max-width: 100%;
+  }
+}
+
+/* ==========================================
+   CODING — TABLET OPTIMIZATION
+   480px–768px
+   ========================================== */
+
+@media (min-width: 480px) and (max-width: 768px) {
+  /* Keep Featured Demos compact */
+  section[aria-labelledby="featured-demos-title"] .card-grid > .card {
+    width: 100%;
+    max-width: 380px;
+    margin-inline: auto;
+  }
+
+  /* Resize CSS, Recipe, and JS overview cards */
+  section[aria-labelledby="exercises-title"] > .container > article.card {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto 1.25rem;
+  }
+
+  /* Remove unnecessary thumbnail padding */
+  section[aria-labelledby="exercises-title"]
+    > .container
+    > article.card
+    > .exercise-thumbnail {
+    padding: 0;
+  }
+
+  /* Preserve complete artwork */
+  section[aria-labelledby="exercises-title"]
+    > .container
+    > article.card
+    > .exercise-thumbnail
+    > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+/* ==========================================
+   CODING — TWO-COLUMN TABLET DEMOS
+   640px–768px
+   ========================================== */
+
+@media (min-width: 640px) and (max-width: 768px) {
+  /* Display both Featured Demos side by side */
+  section[aria-labelledby="featured-demos-title"] .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Let demo cards fill their grid columns */
+  section[aria-labelledby="featured-demos-title"] .card-grid > .card {
+    max-width: none;
+  }
+}
+
+/* ==========================================
+   CODING — RESPONSIVE TABLET CARD LAYOUT
+   640px–992px
+   ========================================== */
+
+@media (min-width: 640px) and (max-width: 992px) {
+  /* Two-column overview layout */
+  section[aria-labelledby="exercises-title"] > .container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    align-items: start;
+  }
+
+  /* Section heading spans both columns */
+  section[aria-labelledby="exercises-title"] > .container > h2 {
+    grid-column: 1 / -1;
+  }
+
+  /* Overview cards fill their grid columns */
+  section[aria-labelledby="exercises-title"] > .container > article.card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+  }
+
+  /* Center the JavaScript overview beneath the first two */
+  section[aria-labelledby="exercises-title"]
+    > .container
+    > article.card:nth-of-type(3) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc((100% - 1rem) / 2);
+  }
+
+  /* Expanded exercise grids span both columns */
+  #css-exercises,
+  #js-exercises {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  /* Keep overview cards together when exercises expand */
+  #css-exercises {
+    order: 1;
+  }
+
+  #js-exercises {
+    order: 2;
+  }
+
+  /* ==========================================
+   CODING — TABLET EXERCISE GALLERY
+   640px–992px
+   ========================================== */
+
+  /* ---------- Gallery Dialog ---------- */
+
+  #exercise-gallery-dialog {
+    box-sizing: border-box;
+    width: 92%;
+    max-width: 840px;
+    max-height: 85vh;
+
+    margin: auto;
+    padding: 0;
+
+    background: #0f1729;
+    color: #ffffff;
+
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 16px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+
+    overflow: hidden;
+  }
+
+  /* Display gallery only when opened */
+
+  #exercise-gallery-dialog[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Dark Background Overlay ---------- */
+
+  #exercise-gallery-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.8);
+  }
+
+  /* ---------- Gallery Header ---------- */
+
+  .exercise-gallery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+
+    background: #0f1116;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  }
+
+  .exercise-gallery-header h2 {
+    margin: 0;
+
+    color: #d4af37;
+    font-family: "Montserrat", sans-serif;
+    font-size: 1.25rem;
+  }
+
+  /* ---------- Close Button ---------- */
+
+  .exercise-gallery-close {
+    padding: 0.65rem 1rem;
+
+    background: transparent;
+    color: #d4af37;
+
+    border: 1px solid #d4af37;
+    border-radius: 8px;
+
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+
+    cursor: pointer;
+  }
+
+  .exercise-gallery-close:hover {
+    background: #d4af37;
+    color: #0f1116;
+  }
+
+  .exercise-gallery-close:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  /* ---------- Scrollable Gallery Content ---------- */
+
+  #exercise-gallery-content {
+    min-height: 0;
+    padding: 1rem;
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  /* ---------- Exercise Grid ---------- */
+
+  #exercise-gallery-content > .card-grid {
+    display: grid !important;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+
+    width: 100%;
+  }
+
+  /* ---------- Individual Exercise Cards ---------- */
+
+  #exercise-gallery-content .exercise-card {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+
+    padding-top: 0;
+  }
+
+  /* ---------- Thumbnail Images ---------- */
+
+  #exercise-gallery-content .exercise-thumbnail-image {
+    display: block;
+
+    width: 100% !important;
+    max-width: 100%;
+
+    object-fit: contain;
+    margin: 0;
+  }
+
+  /* ---------- Exercise Information ---------- */
+
+  #exercise-gallery-content .card-body {
+    padding: 0.75rem;
+  }
+}
+
+/* ==========================================
+   CODING — WIDE DESKTOP & 4K OPTIMIZATION
+   1600px and above
+   ========================================== */
+
+@media (min-width: 1600px) {
+  /* ------------------------------------------
+     1. Wider Coding Page Containers
+     ------------------------------------------ */
+
+  body.coding-page main .container {
+    width: 92%;
+    max-width: 1920px;
+  }
+
+  /* ------------------------------------------
+     2. Featured Demos — Two Columns
+     ------------------------------------------ */
+
+  body.coding-page section[aria-labelledby="featured-demos-title"] .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 460px));
+    justify-content: center;
+    justify-items: center;
+    gap: 2rem;
+  }
+
+  /* Prevent Featured Demo thumbnails
+     from becoming excessively large */
+
+  body.coding-page
+    section[aria-labelledby="featured-demos-title"]
+    .card-grid
+    > .card {
+    width: 100%;
+    max-width: 460px;
+    min-width: 0;
+  }
+
+  /* ------------------------------------------
+     3. Exercises — Three Overview Columns
+     ------------------------------------------ */
+
+  body.coding-page section[aria-labelledby="exercises-title"] > .container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 400px));
+    justify-content: center;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  /* ------------------------------------------
+     4. Keep Section Heading Full Width
+     ------------------------------------------ */
+
+  body.coding-page
+    section[aria-labelledby="exercises-title"]
+    > .container
+    > h2 {
+    grid-column: 1 / -1;
+  }
+
+  /* ------------------------------------------
+     5. Control Overview Card Dimensions
+     ------------------------------------------ */
+
+  body.coding-page
+    section[aria-labelledby="exercises-title"]
+    > .container
+    > article.card {
+    width: 100%;
+    max-width: 400px;
+    min-width: 0;
+    justify-self: center;
+  }
+
+  /* ------------------------------------------
+     6. Preserve Expanded Exercise Layout
+     ------------------------------------------ */
+
+  body.coding-page #css-exercises,
+  body.coding-page #js-exercises {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  /* ------------------------------------------
+     7. Control Individual Exercise Card Width
+     ------------------------------------------ */
+
+  body.coding-page #css-exercises > .exercise-card,
+  body.coding-page #js-exercises > .exercise-card {
+    width: 100%;
+    max-width: 400px;
+    justify-self: center;
+  }
+}
+
+/* ==========================================
+   SHARED DESKTOP HEADER
+   1201px and above
+   ========================================== */
+
+@media (min-width: 1201px) {
+  .site-header .container.header-row {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+    align-items: center;
+    gap: clamp(1rem, 1.5vw, 2rem);
+
+    width: 94%;
+    max-width: 1600px;
+  }
+
+  .site-header .brand-tag {
+    display: block;
+    white-space: nowrap;
+    text-align: center;
+  }
+}
+
+/* ==========================================
+   SHARED LARGE-SCREEN HEADER
+   1600px and above
+   ========================================== */
+
+@media (min-width: 1600px) {
+  .site-header .container.header-row {
+    width: 92%;
+    max-width: 1920px;
+  }
+}
+/* ==========================================
+   CODING — RESPONSIVE CERTIFICATION BADGES
+   Up to 768px
+   ========================================== */
+
+@media (max-width: 768px) {
+  /* Keep Cisco badge images compact */
+  body.coding-page section[aria-labelledby="certs-title"] .card-body img {
+    width: 100%;
+    max-width: 220px;
+    margin: 0 auto 0.75rem;
+  }
+}
+
+/* ==========================================
+   CODING — TABLET CERTIFICATION GRID
+   640px–768px
+   ========================================== */
+
+@media (min-width: 640px) and (max-width: 768px) {
+  /* Display certification cards side by side */
+  body.coding-page section[aria-labelledby="certs-title"] .card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  /* Prevent cards from exceeding their columns */
+  body.coding-page section[aria-labelledby="certs-title"] .card-grid > .card {
+    min-width: 0;
+  }
+}
+
+/* ==========================================
+   CODING — DESKTOP EXERCISE GRID FIX
+   993px–1599px
+   ========================================== */
+
+@media (min-width: 993px) and (max-width: 1599px) {
+  /* Keep expanded exercises in three equal columns */
+  body.coding-page #css-exercises,
+  body.coding-page #js-exercises {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Prevent exercise cards from widening their grid tracks */
+  body.coding-page #css-exercises > .exercise-card,
+  body.coding-page #js-exercises > .exercise-card {
+    min-width: 0;
+  }
+
+  /* Keep thumbnails within their cards */
+  body.coding-page #css-exercises .exercise-thumbnail-image,
+  body.coding-page #js-exercises .exercise-thumbnail-image {
+    width: 100% !important;
+    max-width: 320px;
+    height: auto;
+  }
+}
+
+/* ==========================
+   ABOUT PAGE — TABLET CONTRAST
+   769px–1200px
+   ========================== */
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  /* About page navigation buttons */
+  .about-hero .cta-row .btn-outline {
+    background: var(--color-midnight);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+  }
+
+  /* About page image caption */
+  .about-hero .hero-media figcaption {
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+  }
+  /* About page — CTA spacing */
+  .about-hero .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  /* About Page — Creative Ethos Heading */
+  #ethos-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
+  }
+}
+/* ==========================
+   ABOUT PAGE — DESKTOP CONTRAST
+   1201px and above
+   ========================== */
+
+@media (min-width: 1201px) {
+
+  /* Navigation buttons */
+  .about-hero .cta-row .btn-outline {
+    background: var(--color-midnight);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+  }
+
+  /* Button spacing */
+  .about-hero .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  /* Image caption */
+  .about-hero .hero-media figcaption {
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+  }
+  /* About Page — Creative Ethos Heading */
+#ethos-title {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: 0.75rem;
+  background: var(--color-midnight);
+  color: var(--color-text-light);
+  border-radius: 8px;
+}
+}
+/* ==========================
+   RESUME PAGE — MOBILE SKILLS
+   768px and below
+   ========================== */
+
+@media (max-width: 768px) {
+
+  /* Improve Skills heading contrast */
+  .resume-skills #skills-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
+  }
+
+  /* Separate individual skill cards */
+  .resume-skills .skills-grid > div {
+    display: grid;
+    gap: 1rem;
+  }
+  /* Resume — Experience and Education headings */
+  #exp-title,
+  #edu-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
+  }
+}
+/* ==========================
+   RESUME PAGE — TABLET CONTRAST
+   769px–1200px
+   ========================== */
+
+@media (min-width: 769px) and (max-width: 1200px) {
+
+  /* Resume — Email Me! button */
+  .page-hero[aria-labelledby="resume-title"] .cta-row .btn-outline {
+    background: var(--color-midnight);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+  }
+
+  /* Resume — Section headings */
+  #exp-title,
+  #edu-title,
+  .resume-skills #skills-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
+  }
+
+  /* Resume — Tablet CTA Spacing */
+.page-hero[aria-labelledby="resume-title"] .cta-row {
   display: flex;
-  justify-content: center;
-  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
 
-  padding: 1rem;
+}
+/* ==========================
+   RESUME — SMALL TABLET
+   EMPLOYMENT DATE ALIGNMENT
+   769px–992px
+   ========================== */
+
+@media (min-width: 769px) and (max-width: 992px) {
+
+  /* Place employment dates beneath job titles */
+  section[aria-labelledby="exp-title"] .resume-head {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.35rem;
+  }
+
+  /* Resume — Separate skill cards on smaller tablets */
+.resume-skills .skills-grid > div {
+  display: grid;
+  gap: 1rem;
+}
+
+}
+/* ==========================
+   RESUME — LARGE TABLET
+   SKILLS CARD SPACING
+   993px–1200px
+   ========================== */
+
+@media (min-width: 993px) and (max-width: 1200px) {
+
+  /* Separate individual Skills cards */
+  .resume-skills .skills-grid > div {
+    display: grid;
+    gap: 1rem;
+  }
+
+}/* ==========================
+RESUME PAGE — DESKTOP CONTRAST
+1201px and above
+========================== */
+
+@media (min-width: 1201px) {
+
+/* Resume — Email Me! button */
+.page-hero[aria-labelledby="resume-title"] .cta-row .btn-outline {
+ background: var(--color-midnight);
+ color: var(--color-primary);
+ border: 1px solid var(--color-primary);
+}
+
+/* Resume — Section headings */
+#exp-title,
+#edu-title,
+.resume-skills #skills-title {
+ display: inline-block;
+ padding: 0.35rem 0.75rem;
+ margin-bottom: 0.75rem;
+ background: var(--color-midnight);
+ color: var(--color-text-light);
+ border-radius: 8px;
+}
+
+/* Resume — Separate Skills cards on desktop */
+.resume-skills .skills-grid > div {
+  display: grid;
+  gap: 1rem;
+}
+}
+/* ==========================
+   PROJECTS PAGE — HEADING CONTRAST
+   ALL VIEWPORTS
+   ========================== */
+
+#proj-title {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: 0.75rem;
+  background: var(--color-midnight);
+  color: var(--color-text-light);
+  border-radius: 8px;
+}
+
+/* ==========================================
+   CODING PAGE — SECTION HEADINGS
+   ========================================== */
+
+.coding-page #featured-demos-title,
+.coding-page #exercises-title {
+  display: inline-block;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 1rem;
+  padding: 0.45rem 0.8rem;
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 0.4rem;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+/* ==========================================
+   CODING PAGE — MOBILE OVERVIEW CARDS
+   ========================================== */
+
+@media (max-width: 768px) {
+  .coding-page .coding-overview {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    justify-self: stretch;
+  }
+
+  .coding-page .coding-overview .exercise-thumbnail img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+/* JavaScript exercises share the Function 3 panel and form layout. */
+.exercise-page .exercise-panel {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem) !important;
+  border-radius: 10px;
+}
+
+.exercise-page .exercise-panel h1 {
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.exercise-page .exercise-controls {
+  margin: 1rem 0;
+  padding: clamp(0.85rem, 3vw, 1.5rem);
+}
+
+.exercise-form {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.exercise-form input {
+  width: min(100%, 26.25rem);
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  font: inherit;
+}
+
+.exercise-form .btn {
+  margin-top: 0.25rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.exercise-result {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.exercise-result:empty {
+  margin-top: 0;
+}
+
+/* Desktop homepage only: balance the hero and tighten the featured grid. */
+@media (min-width: 993px) {
+  .home-page .hero {
+    padding: clamp(2rem, 4vw, 4rem) 0;
+  }
+
+  .home-page .hero-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .home-page .hero .panel {
+    padding: clamp(1.25rem, 2.5vw, 2rem) !important;
+    border-radius: 10px;
+  }
+
+  .home-page .hero h1 {
+    font-size: clamp(1.8rem, 2.65vw, 2.5rem);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  .home-page .hero-surname {
+    white-space: nowrap;
+  }
+
+  .home-page .hero .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .home-page .hero .cta-row .btn-outline:not(:hover) {
+    background: var(--color-midnight);
+  }
+
+  .home-page .hero-media {
+    width: min(100%, 24rem);
+    margin: 0;
+    justify-self: center;
+  }
+
+  .home-page .hero-media img {
+    width: 100%;
+    max-height: min(35rem, 66vh);
+    object-fit: contain;
+  }
+
+  .home-page .hero-media figcaption {
+    margin-top: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    background: var(--color-midnight);
+  }
+
+  .home-page #featured-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 1rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
+  }
+
+  .home-page .featured .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-page .featured .card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-page .featured .card > img {
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: var(--color-midnight);
+  }
+
+  .home-page .featured .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .home-page .featured .card-link {
+    margin-top: auto;
+  }
+
+  .home-page .featured-actions {
+    display: block;
+    margin-top: 1.5rem;
+    padding: 0;
+    background: none;
+  }
+}
+
+/* Standalone Contact page. The homepage form keeps its own styling. */
+.contact-page :is(.contact-page-title, .contact-grid h2) {
+  font-family: "Montserrat", sans-serif;
+  line-height: 1.25;
+}
+
+.contact-page .contact-page-title {
+  display: inline-block;
+  margin-bottom: 1.25rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  background: var(--color-midnight);
+  color: var(--color-text-light);
+}
+
+.contact-page .contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+
+.contact-page .contact-grid > .panel {
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem) !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  color: var(--color-text-light);
+}
+
+.contact-page .contact-grid h2 {
+  margin-bottom: 0.45rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+}
+
+.contact-page .contact-methods {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.contact-page .contact-methods dt {
+  font-weight: 600;
+}
+
+.contact-page .contact-methods dd {
+  overflow-wrap: anywhere;
+}
+
+.contact-page .contact-methods a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.contact-page #contact-form-note {
+  margin-bottom: 1rem;
+}
+
+.contact-page .contact-field {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.85rem;
+}
+
+.contact-page .contact-field label {
+  font-weight: 600;
+}
+
+.contact-page .contact-field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #72809a;
+  border-radius: 6px;
+  background: var(--color-text-light);
+  color: var(--color-text-dark);
+  font: inherit;
+  line-height: 1.35;
+}
+
+.contact-page .contact-field textarea {
+  resize: vertical;
+}
+
+.contact-page .contact-form .btn {
+  min-height: 44px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.contact-page .contact-grid :is(a, input, textarea, button):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (min-width: 993px) {
+  .contact-page .contact-grid {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+
+/* Portfolio résumé and project samples: keep content readable on the collage. */
+.resume-page .section {
+  padding-block: clamp(1rem, 2.5vw, 2rem);
+}
+
+.resume-page .panel,
+.projects-page .project-intro {
+  padding: clamp(1rem, 2.5vw, 1.5rem) !important;
+  border-radius: 10px;
+}
+
+.resume-page :is(.resume-role, .resume-section-title) {
+  font-family: "Montserrat", sans-serif;
+  line-height: 1.25;
+}
+
+.resume-page .resume-role {
+  margin-block: 0.4rem 0.75rem;
+  color: var(--color-primary);
+}
+
+.resume-page .cta-row,
+.resume-page .resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.resume-page .resume-contact {
+  padding: 0;
+  list-style: none;
+}
+
+.resume-page .resume-contact a,
+.resume-page .resume-bullets a {
+  text-decoration: underline;
+}
+
+.resume-page .resume-section-title {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border-radius: 8px;
+  background: var(--color-midnight);
+  color: var(--color-text-light);
+}
+
+.resume-page .resume-stack {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.resume-page .resume-head {
+  gap: 0.35rem 0.85rem;
+  flex-wrap: wrap;
+}
+
+.resume-page .resume-head .meta {
+  white-space: nowrap;
+}
+
+.projects-page .project-intro {
+  margin-bottom: 1.25rem;
+}
+
+.projects-page .card {
+  display: flex;
+  flex-direction: column;
+}
+
+.projects-page .card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.projects-page .card-body h2 {
+  font-size: 1.17em;
+  line-height: 1.3;
+}
+
+.projects-page .project-category {
+  color: var(--color-primary);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+
+.projects-page .card-body > a {
+  margin-top: auto;
+}
+
+.projects-page .project-link-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
