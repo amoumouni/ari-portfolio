@@ -1217,23 +1217,22 @@ ul {
   }
 }
 
-/* ==========================================
-   CODING — COMPACT MOBILE EXERCISE CARDS
-   ========================================== */
-
-@media (max-width: 479px) {
-  #css-exercises .exercise-card,
-  #js-exercises .exercise-card {
-    width: 100%;
-    max-width: 300px;
-    margin: 0 auto;
+/* Inline exercise cards share one width below the tablet gallery breakpoint. */
+@media (max-width: 639px) {
+  .coding-page :is(#css-exercises, #js-exercises) {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  #css-exercises .exercise-card .exercise-thumbnail-image,
-  #js-exercises .exercise-card .exercise-thumbnail-image {
+  .coding-page :is(#css-exercises, #js-exercises) > .exercise-card {
+    width: 100%;
+    max-width: 300px;
+    min-width: 0;
+    justify-self: center;
+  }
+
+  .coding-page :is(#css-exercises, #js-exercises) .exercise-thumbnail-image {
     width: 100% !important;
     max-width: 100%;
-    object-fit: contain;
   }
 }
 
@@ -1337,14 +1336,6 @@ ul {
     grid-column: 1 / -1;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
-  }
-
-  /* Keep individual exercise thumbnails proportional */
-  #css-exercises .exercise-card .exercise-thumbnail-image,
-  #js-exercises .exercise-card .exercise-thumbnail-image {
-    width: 100% !important;
-    max-width: 100%;
-    object-fit: contain;
   }
 
   /* Keep overview cards together when exercises expand */
@@ -1951,5 +1942,154 @@ RESUME PAGE — DESKTOP CONTRAST
     max-width: 100%;
     height: auto;
     object-fit: contain;
+  }
+}
+
+/* JavaScript exercises share the Function 3 panel and form layout. */
+.exercise-page .exercise-panel {
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2rem) !important;
+  border-radius: 10px;
+}
+
+.exercise-page .exercise-panel h1 {
+  line-height: 1.25;
+  margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.exercise-page .exercise-controls {
+  margin: 1rem 0;
+  padding: clamp(0.85rem, 3vw, 1.5rem);
+}
+
+.exercise-form {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.exercise-form input {
+  width: min(100%, 26.25rem);
+  min-width: 0;
+  padding: 0.45rem 0.65rem;
+  font: inherit;
+}
+
+.exercise-form .btn {
+  margin-top: 0.25rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.exercise-result {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.exercise-result:empty {
+  margin-top: 0;
+}
+
+/* Desktop homepage only: balance the hero and tighten the featured grid. */
+@media (min-width: 993px) {
+  .home-page .hero {
+    padding: clamp(2rem, 4vw, 4rem) 0;
+  }
+
+  .home-page .hero-grid {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+  }
+
+  .home-page .hero .panel {
+    padding: clamp(1.25rem, 2.5vw, 2rem) !important;
+    border-radius: 10px;
+  }
+
+  .home-page .hero h1 {
+    font-size: clamp(1.8rem, 2.65vw, 2.5rem);
+    line-height: 1.15;
+    margin-bottom: 0.5rem;
+  }
+
+  .home-page .hero-surname {
+    white-space: nowrap;
+  }
+
+  .home-page .hero .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .home-page .hero .cta-row .btn-outline:not(:hover) {
+    background: var(--color-midnight);
+  }
+
+  .home-page .hero-media {
+    width: min(100%, 24rem);
+    margin: 0;
+    justify-self: center;
+  }
+
+  .home-page .hero-media img {
+    width: 100%;
+    max-height: min(35rem, 66vh);
+    object-fit: contain;
+  }
+
+  .home-page .hero-media figcaption {
+    margin-top: 0.5rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 8px;
+    background: var(--color-midnight);
+  }
+
+  .home-page #featured-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 1rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
+  }
+
+  .home-page .featured .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .home-page .featured .card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-page .featured .card > img {
+    aspect-ratio: 1;
+    object-fit: contain;
+    background: var(--color-midnight);
+  }
+
+  .home-page .featured .card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .home-page .featured .card-link {
+    margin-top: auto;
+  }
+
+  .home-page .featured-actions {
+    display: block;
+    margin-top: 1.5rem;
+    padding: 0;
+    background: none;
   }
 }
