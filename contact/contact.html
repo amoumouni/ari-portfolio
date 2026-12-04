@@ -95,13 +95,13 @@
               class="contact-form panel panel--midnight"
               aria-labelledby="contact-form-title"
               aria-describedby="contact-form-note"
-              action="mailto:ari@ariannalomaxmurphy.online"
+              action="https://formspree.io/f/xppqolwd"
               method="POST"
-              enctype="text/plain"
             >
               <h2 id="contact-form-title">Write a message</h2>
               <p id="contact-form-note">
-                This form opens your email app so you can review and send the message.
+                Send a message here without opening your email app. This form uses
+                Formspree. <a href="../privacy/privacy.html">Privacy details</a>.
               </p>
 
               <div class="contact-field">
@@ -116,9 +116,37 @@
                 <label for="contact-message">Message</label>
                 <textarea id="contact-message" name="message" rows="5" required></textarea>
               </div>
-              <button class="btn" type="submit">Send Email</button>
+              <button class="btn" type="submit">Send Message</button>
+              <p
+                id="contact-form-status"
+                class="contact-form-status"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></p>
             </form>
           </div>
+          <dialog
+            id="contact-success-dialog"
+            class="contact-success-dialog"
+            aria-labelledby="contact-success-title"
+            aria-describedby="contact-success-description"
+          >
+            <div class="contact-success-content">
+              <h2 id="contact-success-title">Message Sent!</h2>
+
+              <p id="contact-success-description">
+                Thank you for reaching out! Your message has been received.
+                <br />
+                I'll get back to you as soon as possible. <br />
+                ✨ Ari
+              </p>
+
+              <form method="dialog">
+                <button type="submit" class="btn">Close</button>
+              </form>
+            </div>
+          </dialog>
         </div>
       </section>
     </main>
@@ -185,5 +213,6 @@
         });
       })();
     </script>
+    <script src="../js/contact-form.js" defer></script>
   </body>
 </html>
