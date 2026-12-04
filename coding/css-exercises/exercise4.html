@@ -1,10 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Chaining Selectors</title>
     <link rel="stylesheet" href="style4.css" />
+    <link rel="stylesheet" href="../../css/typography.css" />
+    <link rel="stylesheet" href="../../css/header-logo.css" />
   </head>
   <body>
+    <header class="portfolio-logo-only">
+      <a href="../../index.html" aria-label="Arianna Lomax-Murphy, home">
+        <img class="portfolio-brand-logo" src="../../img/icons/alm-header.webp" alt="" width="128" height="128" />
+      </a>
+    </header>
     <!-- Use the classes BELOW this line -->
     <div>
       <img
@@ -32,8 +41,9 @@
       />
     </div>
 
-    <footer>
+    <footer class="portfolio-standalone-footer">
       <a class="more" href="../coding.html" data-portfolio-back="coding">← Back to Coding Projects</a>
+      <small>© 2027 Arianna "Ari" Lomax-Murphy. All rights reserved.</small>
     </footer>
     <script src="../../js/portfolio-back.js" defer></script>
   </body>
