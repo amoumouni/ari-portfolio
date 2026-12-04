@@ -327,6 +327,10 @@ a:hover {
 /* =========================================
    6) Resume / About specifics
    ========================================= */
+/* Separate paragraphs in the About Ari section */
+.about p + p {
+  margin-top: 1rem;
+}
 .resume-item {
   margin: 1rem 0;
 }
@@ -654,9 +658,11 @@ a:hover {
 
   .hero-media figcaption {
     margin-top: 0.5rem;
-
+    padding: 0.65rem 0.85rem;
     font-size: 0.9rem;
     line-height: 1.4;
+    background: var(--color-midnight);
+    border-radius: 8px;
   }
 
   /* ---------- Buttons ---------- */
@@ -676,10 +682,25 @@ a:hover {
     text-align: center;
   }
 
+  /* Keep the outlined CTA readable over the background image */
+  .cta-row .btn-outline {
+    background: var(--color-accent);
+    color: var(--color-primary);
+  }
+
   /* ---------- Sections ---------- */
 
   .section {
     padding: 2rem 0;
+  }
+  /* Featured Work — Improve heading contrast */
+  #featured-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
   }
 
   .panel,
@@ -736,6 +757,13 @@ a:hover {
 
   /* ---------- Contact ---------- */
 
+  /* Contact form — improve contrast and visual consistency */
+  form.contact-form {
+    background: var(--color-midnight);
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
   .contact-grid {
     display: grid;
 
@@ -748,6 +776,89 @@ a:hover {
   .contact-form textarea {
     width: 100%;
     max-width: 100%;
+  }
+
+  /* About Page — Creative Ethos Heading */
+  #ethos-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
+  }
+}
+
+/* ==========================
+   HOME — DESKTOP CONTACT GRID
+   ========================== */
+
+@media (min-width: 993px) {
+  #contact .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+  }
+
+  /* Contact form card */
+  #contact form.contact-form {
+    background: var(--color-midnight);
+    padding: 1.5rem;
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  /* Form label spacing */
+  #contact form.contact-form label {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  /* Full-width input fields */
+  #contact form.contact-form input,
+  #contact form.contact-form textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* ==========================
+   HOME — SMALL TABLET CONTACT
+   769px–992px
+   ========================== */
+
+@media (min-width: 769px) and (max-width: 992px) {
+  /* Stack contact cards */
+  #contact .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* Contact form card */
+  #contact form.contact-form {
+    background: var(--color-midnight);
+    padding: 1.5rem;
+    border-radius: 12px;
+    min-width: 0;
+  }
+
+  /* Form label spacing */
+  #contact form.contact-form label {
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  /* Full-width input fields */
+  #contact form.contact-form input,
+  #contact form.contact-form textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
   }
 }
 
@@ -917,6 +1028,78 @@ ul {
   color: #ffd700;
 }
 
+/* Contact Form — Submission Confirmation */
+.contact-form-status {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--color-midnight);
+  color: var(--color-text-light);
+  border: 1px solid var(--color-primary);
+  border-radius: 8px;
+  line-height: 1.5;
+}
+
+/* Keep confirmation hidden until submission */
+.contact-form-status[hidden] {
+  display: none;
+}
+
+/* ==========================================
+   CONTACT — SUCCESS POPUP
+   ========================================== */
+
+.contact-success-dialog {
+  width: min(90vw, 440px);
+  max-height: 85vh;
+  margin: auto;
+  padding: 1.75rem;
+
+  background: var(--color-midnight);
+  color: var(--color-text-light);
+
+  border: 2px solid var(--color-primary);
+  border-radius: 12px;
+
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+
+  text-align: center;
+  overflow-y: auto;
+}
+
+/* Dim the website behind the popup */
+.contact-success-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+/* Success heading */
+.contact-success-dialog h2 {
+  margin: 0 0 1rem;
+
+  color: var(--color-primary);
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.6rem;
+}
+
+/* Confirmation message */
+.contact-success-dialog p {
+  margin: 0 0 1.5rem;
+
+  color: var(--color-text-light);
+  line-height: 1.7;
+}
+
+/* Center the Close button */
+.contact-success-dialog form {
+  display: flex;
+  justify-content: center;
+}
+
+/* Close button */
+.contact-success-dialog .btn {
+  min-width: 120px;
+  cursor: pointer;
+}
+
 /* Force hero sections transparent so global background shows */
 .page-hero,
 .page-hero::before {
@@ -950,7 +1133,7 @@ ul {
 @media (max-width: 479px) {
   section[aria-labelledby="exercises-title"] > .container > article.card {
     width: 100%;
-    max-width: 300px;
+    max-width: none;
     margin: 0 auto 1.25rem;
   }
 
@@ -1501,5 +1684,272 @@ ul {
     width: 100% !important;
     max-width: 320px;
     height: auto;
+  }
+}
+
+/* ==========================
+   ABOUT PAGE — TABLET CONTRAST
+   769px–1200px
+   ========================== */
+
+@media (min-width: 769px) and (max-width: 1200px) {
+  /* About page navigation buttons */
+  .about-hero .cta-row .btn-outline {
+    background: var(--color-midnight);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+  }
+
+  /* About page image caption */
+  .about-hero .hero-media figcaption {
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+  }
+  /* About page — CTA spacing */
+  .about-hero .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+  /* About Page — Creative Ethos Heading */
+  #ethos-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
+  }
+}
+/* ==========================
+   ABOUT PAGE — DESKTOP CONTRAST
+   1201px and above
+   ========================== */
+
+@media (min-width: 1201px) {
+
+  /* Navigation buttons */
+  .about-hero .cta-row .btn-outline {
+    background: var(--color-midnight);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+  }
+
+  /* Button spacing */
+  .about-hero .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  /* Image caption */
+  .about-hero .hero-media figcaption {
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    padding: 0.65rem 0.85rem;
+    border-radius: 8px;
+  }
+  /* About Page — Creative Ethos Heading */
+#ethos-title {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: 0.75rem;
+  background: var(--color-midnight);
+  color: var(--color-text-light);
+  border-radius: 8px;
+}
+}
+/* ==========================
+   RESUME PAGE — MOBILE SKILLS
+   768px and below
+   ========================== */
+
+@media (max-width: 768px) {
+
+  /* Improve Skills heading contrast */
+  .resume-skills #skills-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
+  }
+
+  /* Separate individual skill cards */
+  .resume-skills .skills-grid > div {
+    display: grid;
+    gap: 1rem;
+  }
+  /* Resume — Experience and Education headings */
+  #exp-title,
+  #edu-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
+  }
+}
+/* ==========================
+   RESUME PAGE — TABLET CONTRAST
+   769px–1200px
+   ========================== */
+
+@media (min-width: 769px) and (max-width: 1200px) {
+
+  /* Resume — Email Me! button */
+  .page-hero[aria-labelledby="resume-title"] .cta-row .btn-outline {
+    background: var(--color-midnight);
+    color: var(--color-primary);
+    border: 1px solid var(--color-primary);
+  }
+
+  /* Resume — Section headings */
+  #exp-title,
+  #edu-title,
+  .resume-skills #skills-title {
+    display: inline-block;
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 0.75rem;
+    background: var(--color-midnight);
+    color: var(--color-text-light);
+    border-radius: 8px;
+  }
+
+  /* Resume — Tablet CTA Spacing */
+.page-hero[aria-labelledby="resume-title"] .cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+}
+/* ==========================
+   RESUME — SMALL TABLET
+   EMPLOYMENT DATE ALIGNMENT
+   769px–992px
+   ========================== */
+
+@media (min-width: 769px) and (max-width: 992px) {
+
+  /* Place employment dates beneath job titles */
+  section[aria-labelledby="exp-title"] .resume-head {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.35rem;
+  }
+
+  /* Resume — Separate skill cards on smaller tablets */
+.resume-skills .skills-grid > div {
+  display: grid;
+  gap: 1rem;
+}
+
+}
+/* ==========================
+   RESUME — LARGE TABLET
+   SKILLS CARD SPACING
+   993px–1200px
+   ========================== */
+
+@media (min-width: 993px) and (max-width: 1200px) {
+
+  /* Separate individual Skills cards */
+  .resume-skills .skills-grid > div {
+    display: grid;
+    gap: 1rem;
+  }
+
+}/* ==========================
+RESUME PAGE — DESKTOP CONTRAST
+1201px and above
+========================== */
+
+@media (min-width: 1201px) {
+
+/* Resume — Email Me! button */
+.page-hero[aria-labelledby="resume-title"] .cta-row .btn-outline {
+ background: var(--color-midnight);
+ color: var(--color-primary);
+ border: 1px solid var(--color-primary);
+}
+
+/* Resume — Section headings */
+#exp-title,
+#edu-title,
+.resume-skills #skills-title {
+ display: inline-block;
+ padding: 0.35rem 0.75rem;
+ margin-bottom: 0.75rem;
+ background: var(--color-midnight);
+ color: var(--color-text-light);
+ border-radius: 8px;
+}
+
+/* Resume — Separate Skills cards on desktop */
+.resume-skills .skills-grid > div {
+  display: grid;
+  gap: 1rem;
+}
+}
+/* ==========================
+   PROJECTS PAGE — HEADING CONTRAST
+   ALL VIEWPORTS
+   ========================== */
+
+#proj-title {
+  display: inline-block;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: 0.75rem;
+  background: var(--color-midnight);
+  color: var(--color-text-light);
+  border-radius: 8px;
+}
+
+/* ==========================================
+   CODING PAGE — SECTION HEADINGS
+   ========================================== */
+
+.coding-page #featured-demos-title,
+.coding-page #exercises-title {
+  display: inline-block;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 1rem;
+  padding: 0.45rem 0.8rem;
+  background-color: #0f172a;
+  color: #ffffff;
+  border-radius: 0.4rem;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+/* ==========================================
+   CODING PAGE — MOBILE OVERVIEW CARDS
+   ========================================== */
+
+@media (max-width: 768px) {
+  .coding-page .coding-overview {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    justify-self: stretch;
+  }
+
+  .coding-page .coding-overview .exercise-thumbnail img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
   }
 }

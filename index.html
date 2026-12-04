@@ -117,12 +117,19 @@
           <div class="panel panel--midnight">
             <h2 id="about-title">About Ari</h2>
             <p>
-              I'm a Communication Specialist working across communication,
-              media, writing, and development. My background in broadcast
-              journalism, editorial work, digital content, and storytelling
-              allows me to develop clear, audience-focused communication across
-              platforms. I combine research, strategy, creativity, and strong
-              writing to build work that informs, connects, and makes an impact.
+              My background in broadcast journalism taught me to ask the right
+              questions, research the details, and recognize what makes a story
+              worth telling. Editorial work strengthened my approach to
+              structure and storytelling, while digital projects expanded how I
+              think about presenting information.
+            </p>
+
+            <p>
+              Whether I'm developing a news script, shaping a proposal, or
+              creating an interactive project, I focus on the details that make
+              the finished work effective. I believe good communication starts
+              with understanding the message, the audience, and the purpose
+              behind it.
             </p>
           </div>
         </div>
@@ -252,23 +259,52 @@
           </div>
           <form
             class="contact-form"
-            action="https://formspree.io/f/yourId"
+            action="https://formspree.io/f/xppqolwd"
             method="POST"
           >
             <label>
               <span class="contact-form">Name</span>
-              <input name="name" type="text" required /><br />
+              <input name="name" type="text" required />
             </label>
             <label>
               <span class="contact-form">Email</span>
-              <input name="email" type="email" required /><br />
+              <input name="email" type="email" required />
             </label>
             <label>
               <span class="contact-form">Message</span><br />
-              <textarea name="message" rows="5" required></textarea><br />
+              <textarea name="message" rows="5" required></textarea>
             </label>
             <button class="btn">Submit</button>
+            <p
+              id="contact-form-status"
+              class="contact-form-status"
+              role="status"
+              aria-live="polite"
+              hidden
+            ></p>
           </form>
+          <!-- Contact Form — Success Dialog -->
+          <dialog
+            id="contact-success-dialog"
+            class="contact-success-dialog"
+            aria-labelledby="contact-success-title"
+            aria-describedby="contact-success-description"
+          >
+            <div class="contact-success-content">
+              <h2 id="contact-success-title">Message Sent!</h2>
+
+              <p id="contact-success-description">
+                Thank you for reaching out! Your message has been received.
+                <br />
+                I'll get back to you as soon as possible. <br />
+                ✨ Ari
+              </p>
+
+              <form method="dialog">
+                <button type="submit" class="btn">Close</button>
+              </form>
+            </div>
+          </dialog>
         </div>
       </section>
     </main>
@@ -379,5 +415,8 @@
       onload="console.log('[RPS] script file loaded')"
       onerror="console.error('[RPS] failed to load js/rps.js')"
     ></script>
+
+    <!-- Contact Form — Formspree AJAX Submission -->
+    <script src="js/contact-form.js" defer></script>
   </body>
 </html>
