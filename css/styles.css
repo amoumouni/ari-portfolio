@@ -924,69 +924,61 @@ ul {
   list-style: none;
 }
 
-.rps-modal[aria-hidden="true"] {
-  display: none;
-}
+/* Opt-in Coding demo: native dialog handles modal focus and Escape. */
 .rps-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-}
-.rps-backdrop {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
-  backdrop-filter: blur(2px);
-}
-.rps-dialog {
-  position: relative;
-  max-width: 520px;
-  margin: 10vh auto 0;
+  width: min(520px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
   background: #10192c;
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 14px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
-  overflow: hidden;
-  transform: translateY(20px);
-  opacity: 0;
-  transition:
-    transform 0.35s ease,
-    opacity 0.35s ease;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  overflow: auto;
 }
-.rps-modal.show .rps-dialog {
-  transform: translateY(0);
-  opacity: 1;
+
+.rps-modal::backdrop {
+  background: rgba(0, 0, 0, 0.65);
 }
+
 .rps-content {
-  padding: 1.25rem 1.25rem 1.5rem;
+  position: relative;
+  padding: 3rem 1.25rem 1.25rem;
   text-align: center;
 }
-.rps-content .rps-controls {
+
+.rps-controls {
   display: flex;
   justify-content: center;
   gap: 0.5rem;
   flex-wrap: wrap;
 }
+
 .rps-close {
-  display: none !important;
   position: absolute;
-  top: 8px;
-  right: 10px;
-  appearance: none;
+  top: 0.25rem;
+  right: 0.375rem;
+  min-width: 44px;
+  min-height: 44px;
   border: 0;
   background: transparent;
   color: #fff;
   font-size: 1.75rem;
   cursor: pointer;
-  opacity: 0.9;
 }
+
 .rps-close:hover {
-  opacity: 1;
+  color: var(--color-primary);
 }
-.body-lock {
+
+#rps-restart {
+  margin-top: 0.75rem;
+}
+
+body:has(.rps-modal[open]) {
   overflow: hidden;
 }
+
 #rps-output {
   background: rgba(0, 0, 0, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.15);
