@@ -83,8 +83,8 @@
         <div class="container">
           <h2 id="featured-demos-title">Featured Demos</h2>
           <div class="card-grid">
-            <!-- RPS modal on homepage -->
-            <article class="card">
+            <!-- Opt-in game demo -->
+            <article class="card" id="rps-demo">
               <img
                 src="../img/thumb/thumb-rps.png"
                 alt="Rock • Paper • Scissors modal demo thumbnail"
@@ -92,12 +92,12 @@
               <div class="card-body">
                 <h3>Rock • Paper • Scissors (Modal)</h3>
                 <p>
-                  One-time welcome modal with accessible dialog, best-of-3 game
-                  loop, and sessionStorage gate.
+                  A best-of-three JavaScript game with live score updates and a
+                  keyboard-friendly dialog.
                 </p>
-                <a class="more" href="../index.html?playRPS=1"
-                  >Open on Home →</a
-                >
+                <button class="btn" id="rps-launch" type="button" aria-haspopup="dialog">
+                  Play the demo
+                </button>
               </div>
             </article>
 
@@ -718,5 +718,19 @@ function oncePerSession(key, fn){
         }
       });
     </script>
+    <dialog class="rps-modal" id="rps-modal" aria-labelledby="rps-title">
+      <div class="rps-content">
+        <button class="rps-close" id="rps-close" type="button" aria-label="Close game">×</button>
+        <h2 id="rps-title">Rock • Paper • Scissors</h2>
+        <div id="rps-output" role="log" aria-live="polite"></div>
+        <div class="rps-controls" role="group" aria-label="Choose your move">
+          <button class="btn" type="button" data-move="rock">Rock 🪨</button>
+          <button class="btn" type="button" data-move="paper">Paper 📄</button>
+          <button class="btn" type="button" data-move="scissors">Scissors ✂️</button>
+        </div>
+        <button class="btn" id="rps-restart" type="button" hidden>Play Again</button>
+      </div>
+    </dialog>
+    <script src="../js/rps.js" defer></script>
   </body>
 </html>
